@@ -7,8 +7,8 @@ export default function TabLayout() {
   const { t } = useAjustes();
 
   return (
-    <Tabs 
-      screenOptions={{ 
+    <Tabs
+      screenOptions={{
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
@@ -18,7 +18,7 @@ export default function TabLayout() {
           paddingBottom: 5,
           paddingTop: 5,
         },
-        tabBarActiveTintColor: '#0033A0',
+        tabBarActiveTintColor: '#0077D4',
         tabBarInactiveTintColor: '#666666',
         tabBarLabelStyle: {
           fontSize: 12,
@@ -26,33 +26,33 @@ export default function TabLayout() {
         }
       }}
     >
-      <Tabs.Screen 
-        name="home" 
-        options={{ 
+      <Tabs.Screen
+        name="home"
+        options={{
           title: t('explorar'),
           tabBarIcon: ({ color }) => <FontAwesome5 name="globe-americas" size={20} color={color} />,
-        }} 
+        }}
       />
-      <Tabs.Screen 
-        name="favoritos" 
-        options={{ 
+      <Tabs.Screen
+        name="favoritos"
+        options={{
           title: t('favoritos'),
           tabBarIcon: ({ color }) => <FontAwesome5 name="heart" size={20} color={color} />,
-        }} 
+        }}
       />
-      <Tabs.Screen 
-        name="mi-ruta" 
-        options={{ 
+      <Tabs.Screen
+        name="mi-ruta"
+        options={{
           title: t('miRuta'),
           tabBarIcon: ({ color }) => <FontAwesome5 name="map-marker-alt" size={20} color={color} />,
-        }} 
+        }}
       />
-      <Tabs.Screen 
-        name="perfil" 
-        options={{ 
+      <Tabs.Screen
+        name="perfil"
+        options={{
           title: t('perfil'),
           tabBarIcon: ({ color }) => <FontAwesome5 name="user" size={20} color={color} />,
-        }} 
+        }}
       />
     </Tabs>
   );

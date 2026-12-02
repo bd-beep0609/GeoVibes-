@@ -13,10 +13,15 @@ export interface RutaItem {
 
 export const getRuta = async (): Promise<RutaItem[]> => {
   const usuarioId = await AsyncStorage.getItem('usuarioId');
-  if (!usuarioId) throw new Error('No hay usuario logueado');
+  if (!usuarioId) return [];
 
-  const response = await api.get(`/api/usuarios/${usuarioId}/ruta`);
-  return response.data;
+  try {
+    const response = await api.get(`/api/usuarios/${usuarioId}/ruta`);
+    return response.data || [];
+  } catch (error) {
+    console.warn('Error al obtener ruta:', error);
+    return [];
+  }
 };
 
 export const agregarVisita = async (paisId: number): Promise<void> => {

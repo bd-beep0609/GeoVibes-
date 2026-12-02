@@ -1,7 +1,7 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const API_URL = 'https://geovibes-api.onrender.com';
+export const API_URL = 'https://api.geovibes.abrdns.com';
 
 const api = axios.create({
   baseURL: API_URL,
@@ -11,7 +11,11 @@ const api = axios.create({
 });
 
 api.interceptors.request.use(async (config) => {
-  const token = await AsyncStorage.getItem('token');
+  let token = await AsyncStorage.getItem('token');
+  if (!token && typeof window !== 'undefined' && window.localStorage) {
+    token = window.localStorage.getItem('token');
+  }
+
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -24,11 +28,10 @@ api.interceptors.request.use(async (config) => {
         config.headers['Accept-Language'] = idioma;
       }
     }
-  } catch (e) {
-    // ignorar error de lectura
-  }
+  } catch (e) {}
 
   return config;
 });
 
 export default api;
+

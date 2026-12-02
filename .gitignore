@@ -10,6 +10,9 @@
 *.userosscache
 *.sln.docstates
 *.env
+.env.cloudns
+.env.ngrok
+.env*
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -428,12 +431,18 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
-# Configuración local de desarrollo (NO subir)
+# Configuración local / producción con secretos (NO subir)
 appsettings.Development.json
+appsettings.Production.json
 appsettings.Local.json
 *.local.json
 
-# Binarios generados
+# Binarios generados y paquetes pesados
 *.zip
+*.apk
+cloudflared.exe
+tunnel.log
+test.html
+Paquete_Despliegue_GeoVibes/
 publish-descomprimido/
 publish/

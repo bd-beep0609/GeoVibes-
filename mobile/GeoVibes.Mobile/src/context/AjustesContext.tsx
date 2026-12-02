@@ -30,7 +30,7 @@ const traducciones: any = {
     caribe: 'Caribe',
     paisesDeAmerica: 'Países de América',
     // Detalle
-    volver: '← Volver',
+    volver: 'Volver',
     capital: 'Capital',
     moneda: 'Moneda',
     ave: 'Ave',
@@ -89,7 +89,7 @@ const traducciones: any = {
     caribe: 'Caribbean',
     paisesDeAmerica: 'Countries of America',
     // Detalle
-    volver: '← Back',
+    volver: 'Back',
     capital: 'Capital',
     moneda: 'Currency',
     ave: 'Bird',
@@ -148,7 +148,7 @@ const traducciones: any = {
     caribe: 'Caribe',
     paisesDeAmerica: 'Países da América',
     // Detalle
-    volver: '← Voltar',
+    volver: 'Voltar',
     capital: 'Capital',
     moneda: 'Moeda',
     ave: 'Pássaro',

@@ -21,7 +21,7 @@ public class PaisConfiguration : IEntityTypeConfiguration<Pais>
             .IsRequired(false);
 
         builder.Property(p => p.CodigoISO)
-            .HasColumnType("char(2)")
+            .HasMaxLength(10)
             .IsRequired();
 
         builder.Property(p => p.Region)

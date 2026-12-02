@@ -10,6 +10,7 @@ import {
   Alert
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { getFavoritos, eliminarFavorito, Favorito } from '../../services/favoritos';
@@ -84,15 +85,22 @@ export default function FavoritosScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{t('misFavoritos')}</Text>
-        <Text style={styles.subtitle}>{t('exploraPaises')}</Text>
-      </View>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#0072CE', '#0096E6']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={styles.headerGradient}
+      >
+        <SafeAreaView edges={['top']} style={styles.headerSafeArea}>
+          <Text style={styles.title}>{t('misFavoritos')}</Text>
+          <Text style={styles.subtitle}>{t('exploraPaises')}</Text>
+        </SafeAreaView>
+      </LinearGradient>
 
       <View style={styles.listContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color="#FFD700" style={styles.loader} />
+          <ActivityIndicator size="large" color="#0077D4" style={styles.loader} />
         ) : favoritos.length === 0 ? (
           <View style={styles.emptyContainer}>
             <FontAwesome5 name="map-marked-alt" size={60} color="#666" style={styles.emptyEmoji} />
@@ -108,19 +116,21 @@ export default function FavoritosScreen() {
           />
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0033A0',
+    backgroundColor: '#0072CE',
   },
-  header: {
-    padding: 20,
-    paddingTop: 60,
+  headerGradient: {
+    paddingHorizontal: 20,
     paddingBottom: 30,
+  },
+  headerSafeArea: {
+    paddingTop: 10,
   },
   title: {
     fontSize: 32,
@@ -129,15 +139,15 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 16,
-    color: '#FFFFFF',
-    opacity: 0.9,
+    color: 'rgba(255, 255, 255, 0.88)',
     marginTop: 5,
   },
   listContainer: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F8FAFC',
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
+    marginTop: -10,
     paddingTop: 20,
   },
   loader: {

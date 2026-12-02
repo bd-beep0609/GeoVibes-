@@ -12,12 +12,15 @@ export interface Favorito {
 
 export const getFavoritos = async (): Promise<Favorito[]> => {
   const usuarioId = await AsyncStorage.getItem('usuarioId');
-  console.log('🔍 usuarioId:', usuarioId);  // DEBUG
+  if (!usuarioId) return [];
 
-  if (!usuarioId) throw new Error('No hay usuario logueado');
-
-  const response = await api.get(`/api/usuarios/${usuarioId}/favoritos`);
-  return response.data;
+  try {
+    const response = await api.get(`/api/usuarios/${usuarioId}/favoritos`);
+    return response.data || [];
+  } catch (error) {
+    console.warn('Error al obtener favoritos:', error);
+    return [];
+  }
 };
 
 export const eliminarFavorito = async (paisId: number): Promise<void> => {

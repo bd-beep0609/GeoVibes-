@@ -59,7 +59,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-// ─── CORS (para React Native) ─────────────────────────────────────────────────
+// ─── CORS (para React Native / Web) ───────────────────────────────────────────
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -78,7 +78,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title       = "GeoVibes API",
         Version     = "v1",
-        Description = "API REST para la aplicación móvil GeoVibes — exploración y turismo por América."
+        Description = "API REST para la aplicación GeoVibes — exploración y turismo por América."
     });
 
     // Configuración de seguridad JWT en Swagger (Microsoft.OpenApi 2.x)
@@ -105,18 +105,35 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection(); // Comentado para permitir tráfico HTTP en puerto 80 sin certificado SSL
 
 app.UseCors("AllowAll");
+
+// ─── Archivos estáticos del Frontend Web (wwwroot) ────────────────────────────
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ─── Endpoints ────────────────────────────────────────────────────────────────
+// ─── Endpoints de la API ──────────────────────────────────────────────────────
 app.MapUsuariosEndpoints();
 app.MapPaisesEndpoints();
 app.MapFavoritosEndpoints();
 app.MapRutaEndpoints();
 app.MapLugaresEndpoints();
+
+// ─── Enrutamiento SPA / Expo Router (Rutas dinámicas y estáticas) ─────────────
+app.MapFallbackToFile("/lugares/{*path}", "lugares/[paisId].html");
+app.MapFallbackToFile("/detalle/{*path}", "detalle/[id].html");
+app.MapFallbackToFile("/home", "home.html");
+app.MapFallbackToFile("/login", "login.html");
+app.MapFallbackToFile("/registro", "registro.html");
+app.MapFallbackToFile("/favoritos", "favoritos.html");
+app.MapFallbackToFile("/mi-ruta", "mi-ruta.html");
+app.MapFallbackToFile("/perfil", "perfil.html");
+app.MapFallbackToFile("/ajustes", "ajustes.html");
+app.MapFallbackToFile("/editar-perfil", "editar-perfil.html");
+app.MapFallbackToFile("{*path:nonfile}", "index.html");
 
 app.Run();

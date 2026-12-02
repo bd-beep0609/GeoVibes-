@@ -10,6 +10,7 @@ import {
   ActivityIndicator
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { getPaises } from '../../services/paises';
@@ -68,51 +69,58 @@ export default function HomeScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{t('explorar')}</Text>
-        <Text style={styles.subtitle}>{t('encuentraDestino')}</Text>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#0072CE', '#0096E6']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={styles.headerGradient}
+      >
+        <SafeAreaView edges={['top']} style={styles.headerSafeArea}>
+          <Text style={styles.title}>{t('explorar')}</Text>
+          <Text style={styles.subtitle}>{t('encuentraDestino')}</Text>
 
-        <View style={styles.searchContainer}>
-          <FontAwesome5 name="search" size={18} color="#666" style={styles.searchIcon} />
-          <TextInput
-            style={styles.searchInput}
-            placeholder={t('buscarPais')}
-            placeholderTextColor="#666"
-            value={search}
-            onChangeText={setSearch}
-          />
-        </View>
+          <View style={styles.searchContainer}>
+            <FontAwesome5 name="search" size={18} color="#64748B" style={styles.searchIcon} />
+            <TextInput
+              style={styles.searchInput}
+              placeholder={t('buscarPais')}
+              placeholderTextColor="#94A3B8"
+              value={search}
+              onChangeText={setSearch}
+            />
+          </View>
 
-        <View style={styles.filtersContainer}>
-          <FlatList
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            data={REGIONS}
-            keyExtractor={(item) => item}
-            renderItem={({ item }) => (
-              <TouchableOpacity
-                style={[
-                  styles.filterButton,
-                  selectedRegion === item && styles.filterButtonActive
-                ]}
-                onPress={() => setSelectedRegion(item)}
-              >
-                <Text style={[
-                  styles.filterText,
-                  selectedRegion === item && styles.filterTextActive
-                ]}>
-                  {t(item)}
-                </Text>
-              </TouchableOpacity>
-            )}
-          />
-        </View>
-      </View>
+          <View style={styles.filtersContainer}>
+            <FlatList
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              data={REGIONS}
+              keyExtractor={(item) => item}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={[
+                    styles.filterButton,
+                    selectedRegion === item && styles.filterButtonActive
+                  ]}
+                  onPress={() => setSelectedRegion(item)}
+                >
+                  <Text style={[
+                    styles.filterText,
+                    selectedRegion === item && styles.filterTextActive
+                  ]}>
+                    {t(item)}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        </SafeAreaView>
+      </LinearGradient>
 
       <View style={styles.gridContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color="#FFD700" style={styles.loader} />
+          <ActivityIndicator size="large" color="#0077D4" style={styles.loader} />
         ) : (
           <FlatList
             data={paises}
@@ -125,18 +133,21 @@ export default function HomeScreen() {
           />
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0033A0',
+    backgroundColor: '#0072CE',
   },
-  header: {
-    padding: 20,
-    paddingTop: 40,
+  headerGradient: {
+    paddingHorizontal: 20,
+    paddingBottom: 25,
+  },
+  headerSafeArea: {
+    paddingTop: 10,
   },
   title: {
     fontSize: 32,
@@ -145,19 +156,24 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   subtitle: {
-    fontSize: 16,
-    color: '#FFFFFF',
-    marginBottom: 20,
-    opacity: 0.9,
+    fontSize: 15,
+    color: 'rgba(255, 255, 255, 0.88)',
+    marginBottom: 16,
+    fontWeight: '400',
   },
   searchContainer: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderRadius: 14,
     paddingHorizontal: 15,
     alignItems: 'center',
     height: 50,
-    marginBottom: 20,
+    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 3,
   },
   searchIcon: {
     fontSize: 18,
@@ -165,8 +181,9 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
-    color: '#333333',
+    fontSize: 15,
+    color: '#1E293B',
+    fontWeight: '500',
   },
   filtersContainer: {
     flexDirection: 'row',
@@ -175,11 +192,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
     marginRight: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   filterButtonActive: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#FFFFFF',
+    borderColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 2,
   },
   filterText: {
     color: '#FFFFFF',
@@ -187,13 +212,15 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   filterTextActive: {
-    color: '#0033A0',
+    color: '#0077D4',
+    fontWeight: '700',
   },
   gridContainer: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F8FAFC',
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
+    marginTop: -10,
     paddingTop: 20,
   },
   loader: {

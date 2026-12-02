@@ -1,0 +1,13 @@
+{
+  "name": "geovibes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GeoVibes - Root Workspace Runner",
+  "scripts": {
+    "start": "npm start --prefix mobile/GeoVibes.Mobile",
+    "mobile": "npm start --prefix mobile/GeoVibes.Mobile",
+    "android": "npm run android --prefix mobile/GeoVibes.Mobile",
+    "ios": "npm run ios --prefix mobile/GeoVibes.Mobile",
+    "web": "npm run web --prefix mobile/GeoVibes.Mobile"
+  }
+}

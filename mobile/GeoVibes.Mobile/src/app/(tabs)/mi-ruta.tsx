@@ -10,6 +10,7 @@ import {
   Alert
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useFocusEffect, router } from 'expo-router';
 import { getRuta, eliminarVisita, RutaItem } from '../../services/ruta';
@@ -93,19 +94,26 @@ export default function MiRutaScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{t('miRuta')}</Text>
-        <Text style={styles.subtitle}>
-          {ruta.length > 0
-            ? `${ruta.length} destino${ruta.length > 1 ? 's' : ''} planeado${ruta.length > 1 ? 's' : ''}`
-            : t('noRuta')}
-        </Text>
-      </View>
+    <View style={styles.container}>
+      <LinearGradient
+        colors={['#0072CE', '#0096E6']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={styles.headerGradient}
+      >
+        <SafeAreaView edges={['top']} style={styles.headerSafeArea}>
+          <Text style={styles.title}>{t('miRuta')}</Text>
+          <Text style={styles.subtitle}>
+            {ruta.length > 0
+              ? `${ruta.length} destino${ruta.length > 1 ? 's' : ''} planeado${ruta.length > 1 ? 's' : ''}`
+              : t('noRuta')}
+          </Text>
+        </SafeAreaView>
+      </LinearGradient>
 
       <View style={styles.listContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color="#FFD700" style={styles.loader} />
+          <ActivityIndicator size="large" color="#0077D4" style={styles.loader} />
         ) : ruta.length === 0 ? (
           <View style={styles.emptyContainer}>
             <FontAwesome5 name="map-marked-alt" size={70} color="#666" style={styles.emptyEmoji} />
@@ -130,14 +138,22 @@ export default function MiRutaScreen() {
           />
         )}
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0033A0',
+    backgroundColor: '#0072CE',
+  },
+  headerGradient: {
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 25,
+  },
+  headerSafeArea: {
+    paddingBottom: 5,
   },
   header: {
     padding: 20,
@@ -184,7 +200,7 @@ const styles = StyleSheet.create({
     paddingRight: 15,
   },
   indexBadge: {
-    backgroundColor: '#0033A0',
+    backgroundColor: '#0077D4',
     width: 28,
     height: 28,
     borderRadius: 14,
@@ -193,7 +209,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   indexText: {
-    color: '#FFD700',
+    color: '#FFFFFF',
     fontWeight: 'bold',
     fontSize: 13,
   },
@@ -211,7 +227,7 @@ const styles = StyleSheet.create({
   countryName: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#0033A0',
+    color: '#0077D4',
     marginBottom: 3,
   },
   capitalText: {
@@ -244,7 +260,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: '#0033A0',
+    color: '#0077D4',
     marginBottom: 10,
   },
   emptyText: {
@@ -255,13 +271,13 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   exploreButton: {
-    backgroundColor: '#0033A0',
+    backgroundColor: '#0077D4',
     paddingHorizontal: 30,
     paddingVertical: 14,
     borderRadius: 25,
   },
   exploreButtonText: {
-    color: '#FFD700',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
   },

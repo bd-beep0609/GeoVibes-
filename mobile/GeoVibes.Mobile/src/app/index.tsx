@@ -30,7 +30,7 @@ export default function SplashScreen() {
     ]).start();
 
     const timer = setTimeout(() => {
-      router.replace('/(auth)/login');
+      router.replace('/login');
     }, 3000);
 
     return () => clearTimeout(timer);
